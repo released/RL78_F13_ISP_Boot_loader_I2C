@@ -35,11 +35,17 @@ App release/IRQ edits belong to the paired [App project](https://github.com/rele
 
 ## Build and files
 
+Open this project's `.mtpj` in CS+ with CC-RL and select **Build / Rebuild**. Existing project build hooks run automatically.
+
+<details><summary>Optional command-line build</summary>
+
 Run in this project root using installed CS+/CC-RL and Windows PowerShell:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
+
+</details>
 
 Use `-Compiler <CubeSuite+.exe>` for a different installed CS+ path. Firmware authoring/build requires no Python or JSON editor. Generated INC/identity files are outputs, not inputs. App/Transfer wrappers build only themselves.
 
@@ -104,3 +110,10 @@ Retain the `custom_func.c` callbacks and the selected startup adapter after code
 - An App-only build does not require Boot sources and does not rewrite Boot. Optional combined-image packaging may read validated Boot artifacts when available.
 
 Detailed Tool operation, Boot data validation and App handoff: [F13 I2C App upgrade guide](https://released.github.io/slide_boot_loader_for_RL78/i2c-device.html#upgrade-f13-i2c).
+
+## Role and startup flow
+
+- Role: Boot.
+- [F13 / I2C Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f13-i2c).
+- Transfer uses its own programmer HEX and has no Flash-update path.
+- Boot and App must retain matching image and IRQ contracts.
